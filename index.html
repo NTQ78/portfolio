@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Personal portfolio for IT Developer" />
+    <title>Quoc Nguyen | Full-stack Developer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: { 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' },
+              neon: '#00d4ff',
+              ink: '#0a0a0f',
+            },
+            boxShadow: {
+              glow: '0 0 0 1px rgba(99,102,241,.18), 0 0 48px rgba(99,102,241,.14)',
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="bg-[#0a0a0f] text-slate-200 antialiased selection:bg-indigo-500/30 selection:text-white">
+    <div id="loading-screen" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#0a0a0f]">
+      <div class="w-[min(90vw,420px)] space-y-5 px-6 text-center">
+        <p class="font-mono text-xs uppercase tracking-[0.4em] text-slate-400" data-i18n="loading">Initializing portfolio</p>
+        <div class="h-1 overflow-hidden rounded-full bg-white/10">
+          <div id="loading-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500"></div>
+        </div>
+        <p id="loading-text" class="font-mono text-sm text-slate-400">0%</p>
+      </div>
+    </div>
+
+    <div id="custom-cursor" aria-hidden="true"></div>
+
+    <header class="fixed left-0 right-0 top-0 z-40 border-b border-white/5 bg-[#0a0a0f]/70 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+        <a href="#hero" class="group flex items-center gap-3" data-cursor>
+          <span class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-sm font-semibold text-white shadow-glow">
+            QN
+          </span>
+          <span class="hidden sm:block">
+            <span class="block text-sm font-semibold tracking-[0.28em] text-white">QUOC NGUYEN</span>
+            <span class="block text-xs uppercase tracking-[0.35em] text-slate-400" data-i18n="nav.role">Full-stack Developer</span>
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-6 lg:flex" aria-label="Primary">
+          <a href="#about" class="nav-link" data-cursor data-i18n="nav.about">About</a>
+          <a href="#skills" class="nav-link" data-cursor data-i18n="nav.skills">Skills</a>
+          <a href="#projects" class="nav-link" data-cursor data-i18n="nav.projects">Projects</a>
+          <a href="#experience" class="nav-link" data-cursor data-i18n="nav.experience">Experience</a>
+          <a href="#contact" class="nav-link" data-cursor data-i18n="nav.contact">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <!-- Nút chuyển ngôn ngữ EN/VI (logic trong i18n.js). Nhãn hiển thị ngôn ngữ SẼ chuyển sang. -->
+          <button id="lang-toggle" class="rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold tracking-wide text-white transition hover:border-cyan-400/40 hover:text-cyan-200" data-cursor aria-label="Switch language">VI</button>
+
+          <button id="menu-toggle" class="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white lg:hidden" data-cursor data-i18n="nav.menu">
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="mobile-menu hidden border-t border-white/5 bg-[#0a0a0f]/95 px-4 pb-4 pt-2 lg:hidden">
+        <div class="mx-auto flex max-w-7xl flex-col gap-3">
+          <a href="#about" class="mobile-nav-link" data-i18n="nav.about">About</a>
+          <a href="#skills" class="mobile-nav-link" data-i18n="nav.skills">Skills</a>
+          <a href="#projects" class="mobile-nav-link" data-i18n="nav.projects">Projects</a>
+          <a href="#experience" class="mobile-nav-link" data-i18n="nav.experience">Experience</a>
+          <a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="hero-section relative overflow-hidden">
+        <canvas id="hero-canvas" class="absolute inset-0 h-full w-full"></canvas>
+        <div class="hero-overlay absolute inset-0"></div>
+
+        <div class="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-4 pb-16 pt-28 sm:px-6 lg:px-8">
+          <div class="grid w-full items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+            <div class="max-w-3xl">
+              <p class="reveal-badge inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.35em] text-cyan-200">
+                <span class="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_18px_rgba(34,211,238,.9)]"></span>
+                <span data-i18n="hero.badge">Available for freelance &amp; full-time</span>
+              </p>
+
+              <h1 class="mt-6 text-5xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
+                <span class="block text-slate-300" data-i18n="hero.greeting">Hi, I'm</span>
+                <!-- Tên reveal char-by-char (animations.js). Giữ nguyên 2 ngôn ngữ nên KHÔNG gắn data-i18n. -->
+                <span id="hero-name" class="hero-name mt-3 block">Quoc Nguyen</span>
+              </h1>
+
+              <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl" data-i18n="hero.desc">
+                A full-stack developer building modern, high-performance web products with great UX. I love clear systems, clean UI, and purposeful animation.
+              </p>
+
+              <p class="mt-5 font-mono text-sm text-slate-400">
+                <span class="text-cyan-300">{</span> .NET • C# • JavaScript • React • Node.js • SQL Server <span class="text-cyan-300">}</span>
+              </p>
+
+              <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+                <a href="#projects" class="btn-primary" data-cursor data-i18n="hero.cta1">View My Work</a>
+                <a href="#contact" class="btn-secondary" data-cursor data-i18n="hero.cta2">Contact Me</a>
+              </div>
+
+              <div class="mt-12 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-3">
+                <div class="glass-card p-4">
+                  <p class="text-3xl font-bold text-white">5+</p>
+                  <p class="mt-1 text-sm text-slate-400" data-i18n="hero.stat1">Years building web apps &amp; internal systems</p>
+                </div>
+                <div class="glass-card p-4">
+                  <p class="text-3xl font-bold text-white">20+</p>
+                  <p class="mt-1 text-sm text-slate-400" data-i18n="hero.stat2">Commercial projects, landing pages &amp; dashboards</p>
+                </div>
+                <div class="glass-card p-4">
+                  <p class="text-3xl font-bold text-white">99%</p>
+                  <p class="mt-1 text-sm text-slate-400" data-i18n="hero.stat3">Commitment to optimization, clean code &amp; on-time delivery</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative mx-auto w-full max-w-xl lg:pl-8">
+              <div class="glass-card hero-panel relative overflow-hidden p-6 sm:p-8">
+                <div class="absolute -left-10 top-8 h-36 w-36 rounded-full bg-cyan-400/20 blur-3xl"></div>
+                <div class="absolute -bottom-8 right-0 h-44 w-44 rounded-full bg-indigo-500/20 blur-3xl"></div>
+
+                <div class="relative space-y-5">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <p class="text-xs uppercase tracking-[0.3em] text-slate-400" data-i18n="panel.focus.label">Current Focus</p>
+                      <h2 class="mt-2 text-2xl font-semibold text-white" data-i18n="panel.focus.title">Scalable digital products</h2>
+                    </div>
+                    <div class="rounded-full border border-white/10 bg-white/5 px-3 py-2 font-mono text-xs text-cyan-200">
+                      .NET + React
+                    </div>
+                  </div>
+
+                  <div class="grid gap-4 sm:grid-cols-2">
+                    <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                      <p class="text-xs uppercase tracking-[0.28em] text-slate-400" data-i18n="panel.stack.label">Stack</p>
+                      <p class="mt-2 text-lg font-semibold text-white" data-i18n="panel.stack.value">Frontend, API, Database</p>
+                      <p class="mt-2 text-sm text-slate-400" data-i18n="panel.stack.desc">Modular UI, clear backend, secure data.</p>
+                    </div>
+                    <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                      <p class="text-xs uppercase tracking-[0.28em] text-slate-400" data-i18n="panel.flow.label">Workflow</p>
+                      <p class="mt-2 text-lg font-semibold text-white" data-i18n="panel.flow.value">Figma to production</p>
+                      <p class="mt-2 text-sm text-slate-400" data-i18n="panel.flow.desc">From prototype to real-world deployment.</p>
+                    </div>
+                  </div>
+
+                  <div class="rounded-2xl border border-white/10 bg-[#0c0c14]/80 p-4">
+                    <div class="flex items-center justify-between text-xs uppercase tracking-[0.28em] text-slate-400">
+                      <span data-i18n="panel.code.label">Code Style</span>
+                      <span data-i18n="panel.code.value">Readable / Maintainable</span>
+                    </div>
+                    <pre class="mt-4 overflow-x-auto rounded-xl bg-black/30 p-4 font-mono text-[12px] leading-6 text-slate-300"><code>const mindset = {
+  speed: 'fast',
+  quality: 'stable',
+  design: 'minimal futuristic',
+};</code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section-pad">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+            <div class="about-visual glass-card overflow-hidden p-5 sm:p-6">
+              <div class="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/10 bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950">
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 800'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='55%25' stop-color='%2311182f'/%3E%3Cstop offset='100%25' stop-color='%23003b53'/%3E%3C/linearGradient%3E%3CradialGradient id='r' cx='35%25' cy='25%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%236366f1' stop-opacity='.45'/%3E%3Cstop offset='100%25' stop-color='%236366f1' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='640' height='800' fill='url(%23g)'/%3E%3Crect width='640' height='800' fill='url(%23r)'/%3E%3Ccircle cx='320' cy='270' r='110' fill='%23cbd5e1' fill-opacity='.92'/%3E%3Cpath d='M180 660c20-96 85-150 140-150s120 54 140 150' fill='%230f172a' fill-opacity='.82'/%3E%3Cpath d='M224 255c20-48 58-73 96-73 44 0 83 28 101 77 5 13-3 28-17 31-26 6-56 10-86 10s-62-4-88-10c-14-3-21-19-16-35z' fill='%230b1020'/%3E%3Ccircle cx='272' cy='272' r='10' fill='%230f172a'/%3E%3Ccircle cx='368' cy='272' r='10' fill='%230f172a'/%3E%3Cpath d='M280 328c19 18 60 18 79 0' stroke='%230f172a' stroke-width='10' stroke-linecap='round' fill='none'/%3E%3Cpath d='M168 618c13-52 47-88 77-108 24-16 47-24 75-24s51 8 75 24c30 20 64 56 77 108' fill='%236366f1' fill-opacity='.35'/%3E%3Ctext x='44' y='74' fill='%23e2e8f0' fill-opacity='.7' font-family='Inter, Arial' font-size='28' letter-spacing='6'%3EABOUT%3C/text%3E%3C/svg%3E"
+                  alt="Portfolio avatar"
+                  class="h-full w-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/10 bg-black/35 p-4 backdrop-blur-md">
+                  <p class="font-mono text-xs uppercase tracking-[0.3em] text-cyan-200" data-i18n="about.snap.label">About Snapshot</p>
+                  <p class="mt-2 text-sm text-slate-300" data-i18n="about.snap.text">Building durable web products with a focus on performance, UX and maintainability.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-copy">
+              <p class="section-label" data-i18n="about.label">About Me</p>
+              <h2 class="section-title mt-3" data-i18n="about.title">I turn complex requirements into simple, smooth, reliable experiences.</h2>
+              <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-300" data-i18n="about.p1">
+                I'm a full-stack developer focused on web applications using .NET, C#, JavaScript, React and SQL Server. My strength is combining product thinking with engineering to build well-structured, scalable and maintainable systems.
+              </p>
+              <p class="mt-4 max-w-3xl text-slate-400" data-i18n="about.p2">
+                Outside of work, I study frontend architecture, rendering optimization, dev workflow automation and modern UI patterns.
+              </p>
+
+              <div class="mt-8 grid gap-4 sm:grid-cols-3">
+                <div class="glass-card p-4">
+                  <p class="text-sm uppercase tracking-[0.25em] text-slate-400" data-i18n="about.style.k">Style</p>
+                  <p class="mt-2 text-lg font-semibold text-white" data-i18n="about.style.v">Minimal, futuristic</p>
+                </div>
+                <div class="glass-card p-4">
+                  <p class="text-sm uppercase tracking-[0.25em] text-slate-400" data-i18n="about.mindset.k">Mindset</p>
+                  <p class="mt-2 text-lg font-semibold text-white" data-i18n="about.mindset.v">Stable under pressure</p>
+                </div>
+                <div class="glass-card p-4">
+                  <p class="text-sm uppercase tracking-[0.25em] text-slate-400" data-i18n="about.goal.k">Goal</p>
+                  <p class="mt-2 text-lg font-semibold text-white" data-i18n="about.goal.v">Ship value fast</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="section-pad bg-white/[0.02]">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <p class="section-label" data-i18n="skills.label">Skills</p>
+            <h2 class="section-title mt-3" data-i18n="skills.title">The tech stack I use to build apps from UI to the data layer.</h2>
+          </div>
+
+          <div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
+            <article class="skill-card" data-cursor><span>.NET</span></article>
+            <article class="skill-card" data-cursor><span>C#</span></article>
+            <article class="skill-card" data-cursor><span>JavaScript</span></article>
+            <article class="skill-card" data-cursor><span>React</span></article>
+            <article class="skill-card" data-cursor><span>Node.js</span></article>
+            <article class="skill-card" data-cursor><span>SQL Server</span></article>
+            <article class="skill-card" data-cursor><span>IIS</span></article>
+            <article class="skill-card" data-cursor><span>Docker</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section-pad">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <p class="section-label" data-i18n="projects.label">Projects</p>
+            <h2 class="section-title mt-3" data-i18n="projects.title">A few highlighted products — clean, fast and purposeful.</h2>
+          </div>
+
+          <!-- Thêm project mới: copy 1 khối <article class="project-card group" data-tilt> ... </article>.
+               Mỗi text song ngữ thêm key tương ứng vào i18n.js. -->
+          <div class="mt-10 grid gap-6 lg:grid-cols-3">
+            <article class="project-card group" data-tilt>
+              <div class="project-media">
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='50%25' stop-color='%23212e63'/%3E%3Cstop offset='100%25' stop-color='%2300d4ff' stop-opacity='.55'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='600' fill='url(%23g1)'/%3E%3Ccircle cx='720' cy='120' r='140' fill='%236366f1' fill-opacity='.3'/%3E%3Crect x='80' y='110' width='430' height='60' rx='18' fill='%23e5e7eb' fill-opacity='.12'/%3E%3Crect x='80' y='200' width='280' height='22' rx='11' fill='%23e5e7eb' fill-opacity='.2'/%3E%3Crect x='80' y='244' width='520' height='22' rx='11' fill='%23e5e7eb' fill-opacity='.12'/%3E%3Crect x='80' y='320' width='360' height='180' rx='28' fill='%230a0a0f' fill-opacity='.45'/%3E%3Crect x='470' y='320' width='350' height='180' rx='28' fill='%230a0a0f' fill-opacity='.32'/%3E%3Ctext x='80' y='565' fill='%23fff' fill-opacity='.85' font-family='Inter,Arial' font-size='28' letter-spacing='2'%3EOPERATIONS DASHBOARD%3C/text%3E%3C/svg%3E"
+                  alt="Project 1"
+                />
+              </div>
+              <div class="project-body">
+                <p class="project-kicker" data-i18n="p1.kicker">Internal Dashboard</p>
+                <h3 class="project-title">Operations Command Center</h3>
+                <p class="project-text" data-i18n="p1.text">Internal data admin dashboard with realtime charts, role-based access and a reporting module.</p>
+                <p class="project-tech">React · .NET API · SQL Server · Chart.js</p>
+                <div class="mt-5 flex gap-4 text-sm font-medium">
+                  <a href="#contact" class="project-link" data-cursor data-i18n="proj.demo">Demo</a>
+                  <a href="#contact" class="project-link" data-cursor>GitHub</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card group" data-tilt>
+              <div class="project-media">
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230a0a0f'/%3E%3Cstop offset='55%25' stop-color='%23111b3f'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4' stop-opacity='.55'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='600' fill='url(%23g2)'/%3E%3Cpath d='M60 450C160 320 250 280 360 290s190 90 280 85 150-55 200-115v240H60z' fill='%236366f1' fill-opacity='.26'/%3E%3Crect x='80' y='90' width='320' height='64' rx='18' fill='%23fff' fill-opacity='.12'/%3E%3Crect x='80' y='180' width='650' height='20' rx='10' fill='%23fff' fill-opacity='.12'/%3E%3Crect x='80' y='224' width='540' height='20' rx='10' fill='%23fff' fill-opacity='.1'/%3E%3Crect x='80' y='280' width='220' height='220' rx='30' fill='%230a0a0f' fill-opacity='.45'/%3E%3Crect x='330' y='280' width='220' height='220' rx='30' fill='%230a0a0f' fill-opacity='.32'/%3E%3Crect x='580' y='280' width='240' height='220' rx='30' fill='%230a0a0f' fill-opacity='.38'/%3E%3Ctext x='80' y='565' fill='%23fff' fill-opacity='.88' font-family='Inter,Arial' font-size='28' letter-spacing='2'%3ECUSTOMER PORTAL%3C/text%3E%3C/svg%3E"
+                  alt="Project 2"
+                />
+              </div>
+              <div class="project-body">
+                <p class="project-kicker" data-i18n="p2.kicker">Customer Portal</p>
+                <h3 class="project-title">Client Experience Portal</h3>
+                <p class="project-text" data-i18n="p2.text">Customer self-service portal with secure login, document downloads and request status tracking.</p>
+                <p class="project-tech">React · Node.js · JWT · IIS</p>
+                <div class="mt-5 flex gap-4 text-sm font-medium">
+                  <a href="#contact" class="project-link" data-cursor data-i18n="proj.demo">Demo</a>
+                  <a href="#contact" class="project-link" data-cursor>GitHub</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card group" data-tilt>
+              <div class="project-media">
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Cdefs%3E%3ClinearGradient id='g3' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1020'/%3E%3Cstop offset='55%25' stop-color='%23121940'/%3E%3Cstop offset='100%25' stop-color='%231f2937'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='600' fill='url(%23g3)'/%3E%3Ccircle cx='150' cy='120' r='90' fill='%2300d4ff' fill-opacity='.22'/%3E%3Ccircle cx='760' cy='470' r='150' fill='%236366f1' fill-opacity='.24'/%3E%3Crect x='70' y='100' width='760' height='390' rx='34' fill='%23fff' fill-opacity='.08'/%3E%3Crect x='110' y='150' width='220' height='26' rx='13' fill='%23fff' fill-opacity='.22'/%3E%3Crect x='110' y='208' width='650' height='18' rx='9' fill='%23fff' fill-opacity='.12'/%3E%3Crect x='110' y='246' width='580' height='18' rx='9' fill='%23fff' fill-opacity='.09'/%3E%3Crect x='110' y='310' width='300' height='130' rx='26' fill='%230a0a0f' fill-opacity='.46'/%3E%3Crect x='440' y='310' width='330' height='130' rx='26' fill='%230a0a0f' fill-opacity='.34'/%3E%3Ctext x='70' y='565' fill='%23fff' fill-opacity='.88' font-family='Inter,Arial' font-size='28' letter-spacing='2'%3EE-COMMERCE LANDING%3C/text%3E%3C/svg%3E"
+                  alt="Project 3"
+                />
+              </div>
+              <div class="project-body">
+                <p class="project-kicker" data-i18n="p3.kicker">Marketing Site</p>
+                <h3 class="project-title">Neon Commerce Landing</h3>
+                <p class="project-text" data-i18n="p3.text">High-converting landing page optimized for load speed with smooth scroll-based animation.</p>
+                <p class="project-tech">Vanilla JS · GSAP · Tailwind CDN · SEO</p>
+                <div class="mt-5 flex gap-4 text-sm font-medium">
+                  <a href="#contact" class="project-link" data-cursor data-i18n="proj.demo">Demo</a>
+                  <a href="#contact" class="project-link" data-cursor>GitHub</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="section-pad bg-white/[0.02]">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <p class="section-label" data-i18n="exp.label">Experience</p>
+            <h2 class="section-title mt-3" data-i18n="exp.title">A career focused on product quality, performance and stability.</h2>
+          </div>
+
+          <div class="timeline mt-12">
+            <article class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content glass-card p-6">
+                <p class="text-xs uppercase tracking-[0.3em] text-cyan-200" data-i18n="exp1.date">2024 - Present</p>
+                <h3 class="mt-2 text-2xl font-semibold text-white" data-i18n="exp1.role">Senior Full-stack Developer</h3>
+                <p class="mt-3 text-slate-300" data-i18n="exp1.text">Led internal web app development, optimized the release workflow, standardized components and reduced business processing time.</p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content glass-card p-6">
+                <p class="text-xs uppercase tracking-[0.3em] text-cyan-200" data-i18n="exp2.date">2022 - 2024</p>
+                <h3 class="mt-2 text-2xl font-semibold text-white" data-i18n="exp2.role">Full-stack Developer</h3>
+                <p class="mt-3 text-slate-300" data-i18n="exp2.text">Built dashboards, customer portals and admin systems with .NET, React, SQL Server, IIS and Docker.</p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content glass-card p-6">
+                <p class="text-xs uppercase tracking-[0.3em] text-cyan-200" data-i18n="exp3.date">2020 - 2022</p>
+                <h3 class="mt-2 text-2xl font-semibold text-white" data-i18n="exp3.role">Software Engineer</h3>
+                <p class="mt-3 text-slate-300" data-i18n="exp3.text">Focused on backend foundations, API integration, database design and web product development.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section-pad">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid gap-10 lg:grid-cols-[1fr_0.9fr]">
+            <div>
+              <p class="section-label" data-i18n="contact.label">Contact</p>
+              <h2 class="section-title mt-3" data-i18n="contact.title">If you need a developer who works seriously and communicates clearly, drop me a message.</h2>
+              <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-300" data-i18n="contact.desc">I respond quickly about freelance projects, full-time roles or collaboration on ambitious web products.</p>
+
+              <form id="contact-form" class="mt-8 space-y-4 glass-card p-6 sm:p-8">
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <label class="field-label">
+                    <span data-i18n="contact.name">Full name</span>
+                    <input name="name" type="text" placeholder="John Doe" data-i18n-ph="contact.name.ph" required />
+                  </label>
+                  <label class="field-label">
+                    <span data-i18n="contact.email">Email</span>
+                    <input name="email" type="email" placeholder="you@email.com" data-i18n-ph="contact.email.ph" required />
+                  </label>
+                </div>
+                <label class="field-label">
+                  <span data-i18n="contact.subject">Subject</span>
+                  <input name="subject" type="text" placeholder="I'd like to discuss..." data-i18n-ph="contact.subject.ph" required />
+                </label>
+                <label class="field-label">
+                  <span data-i18n="contact.message">Message</span>
+                  <textarea name="message" rows="6" placeholder="Briefly describe your goal..." data-i18n-ph="contact.message.ph" required></textarea>
+                </label>
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <p class="text-sm text-slate-400" data-i18n="contact.note">The form opens your default email client to send quickly.</p>
+                  <button type="submit" class="btn-primary" data-cursor data-i18n="contact.send">Send Message</button>
+                </div>
+              </form>
+            </div>
+
+            <aside class="space-y-6">
+              <div class="glass-card p-6 sm:p-8">
+                <p class="text-xs uppercase tracking-[0.3em] text-slate-400" data-i18n="contact.social">Social Links</p>
+                <div class="mt-5 space-y-4">
+                  <a href="https://github.com/" target="_blank" rel="noreferrer" class="social-link" data-cursor>GitHub</a>
+                  <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" class="social-link" data-cursor>LinkedIn</a>
+                  <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" class="social-link" data-cursor>Facebook</a>
+                  <a href="mailto:ntquoc.work@gmail.com" class="social-link" data-cursor>Email</a>
+                </div>
+              </div>
+
+              <div class="glass-card p-6 sm:p-8">
+                <p class="text-xs uppercase tracking-[0.3em] text-slate-400" data-i18n="contact.notes">Quick Notes</p>
+                <ul class="mt-5 space-y-3 text-slate-300">
+                  <li data-i18n="contact.n1">• Available for web apps, dashboards, portals and landing pages.</li>
+                  <li data-i18n="contact.n2">• Prioritize clean code, good performance and documented handover.</li>
+                  <li data-i18n="contact.n3">• Direct communication, clear scope, clear timeline.</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/5 bg-[#07070c]">
+      <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <p class="text-sm text-slate-400">© <span id="current-year"></span> Quoc Nguyen — <span data-i18n="footer.rights">All rights reserved.</span></p>
+        <button id="scroll-top" class="scroll-top-btn" data-cursor data-i18n="footer.top">Back to top</button>
+      </div>
+    </footer>
+
+    <!-- Thư viện CDN: Three.js (UMD global THREE) + GSAP + ScrollTrigger + Lenis.
+         Dùng bản UMD (không phải ES module) để mở index.html bằng file:// vẫn chạy. -->
+    <script src="https://unpkg.com/three@0.150.1/build/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+    <!-- Script dự án — three-scene & animations định nghĩa hàm toàn cục
+         initThreeScene()/setupAnimations() mà main.js gọi; i18n.js xử lý song ngữ. -->
+    <script src="./three-scene.js"></script>
+    <script src="./animations.js"></script>
+    <script src="./main.js"></script>
+    <script src="./i18n.js"></script>
+  </body>
+</html>
