@@ -390,6 +390,12 @@ body.has-cursor * {
 .hero-name .char {
   display: inline-block;
   will-change: transform, opacity, filter;
+  /* splitTextChars() moves glyphs into these child spans; background-clip/background
+     don't inherit, so re-apply the gradient here or the letters render transparent. */
+  background-image: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .reveal-line {

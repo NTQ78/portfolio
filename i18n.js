@@ -10,7 +10,7 @@
     en: {
       loading: 'Initializing portfolio',
 
-      'nav.role': 'Full-stack Developer',
+      'nav.role': 'Software Engineer',
       'nav.about': 'About',
       'nav.skills': 'Skills',
       'nav.projects': 'Projects',
@@ -21,15 +21,15 @@
       'hero.badge': 'Available for freelance & full-time',
       'hero.greeting': "Hi, I'm",
       'hero.desc':
-        'A full-stack developer building modern, high-performance web products with great UX. I love clear systems, clean UI, and purposeful animation.',
+        'Software Engineer with 2+ years of experience building and maintaining internal web systems end-to-end. I work across the whole stack — UI, frontend, backend, database, and deployment. I actively bring AI tools like Claude and GitHub Copilot into my workflow to ship faster with higher code quality.',
       'hero.cta1': 'View My Work',
       'hero.cta2': 'Contact Me',
-      'hero.stat1': 'Years building web apps & internal systems',
+      'hero.stat1': 'Years building & maintaining internal web systems',
       'hero.stat2': 'Commercial projects, landing pages & dashboards',
       'hero.stat3': 'Commitment to optimization, clean code & on-time delivery',
 
       'panel.focus.label': 'Current Focus',
-      'panel.focus.title': 'Scalable digital products',
+      'panel.focus.title': 'Internal web systems',
       'panel.stack.label': 'Stack',
       'panel.stack.value': 'Frontend, API, Database',
       'panel.stack.desc': 'Modular UI, clear backend, secure data.',
@@ -40,11 +40,11 @@
       'panel.code.value': 'Readable / Maintainable',
 
       'about.label': 'About Me',
-      'about.title': 'I turn complex requirements into simple, smooth, reliable experiences.',
+      'about.title': 'Engineer by craft, AI-native by habit.',
       'about.p1':
-        "I'm a full-stack developer focused on web applications using .NET, C#, JavaScript, React and SQL Server. My strength is combining product thinking with engineering to build well-structured, scalable and maintainable systems.",
+        'I build and maintain internal web systems end-to-end — from UI and frontend with Vue.js and Nuxt.js, to backend APIs with Node.js and data with SQL Server, through to deployment. My strength is owning the whole stack and shipping reliable, maintainable systems.',
       'about.p2':
-        'Outside of work, I study frontend architecture, rendering optimization, dev workflow automation and modern UI patterns.',
+        "I'm AI-native by habit — using tools like Claude and GitHub Copilot every day to move faster while keeping code quality high. Outside of work I study frontend architecture, performance and clean system design.",
       'about.style.k': 'Style',
       'about.style.v': 'Minimal, futuristic',
       'about.mindset.k': 'Mindset',
@@ -70,15 +70,12 @@
       'exp.label': 'Experience',
       'exp.title': 'A career focused on product quality, performance and stability.',
       'exp1.date': '2024 - Present',
-      'exp1.role': 'Senior Full-stack Developer',
+      'exp1.role': 'Software Engineer',
       'exp1.text':
-        'Led internal web app development, optimized the release workflow, standardized components and reduced business processing time.',
-      'exp2.date': '2022 - 2024',
-      'exp2.role': 'Full-stack Developer',
-      'exp2.text': 'Built dashboards, customer portals and admin systems with .NET, React, SQL Server, IIS and Docker.',
-      'exp3.date': '2020 - 2022',
-      'exp3.role': 'Software Engineer',
-      'exp3.text': 'Focused on backend foundations, API integration, database design and web product development.',
+        'Build and maintain internal web systems end-to-end — UI, frontend, backend, database and deployment — with Vue.js, Nuxt.js, Node.js and SQL Server, using AI tools to ship faster.',
+      'exp2.date': '2023 - 2024',
+      'exp2.role': 'Junior Software Engineer',
+      'exp2.text': 'Developed internal dashboards and tools, integrated APIs and worked across frontend and backend with Vue.js and Node.js.',
 
       'contact.label': 'Contact',
       'contact.title': 'If you need a developer who works seriously and communicates clearly, drop me a message.',
@@ -107,7 +104,7 @@
     vi: {
       loading: 'Đang khởi tạo portfolio',
 
-      'nav.role': 'Lập trình viên Full-stack',
+      'nav.role': 'Kỹ sư phần mềm',
       'nav.about': 'Giới thiệu',
       'nav.skills': 'Kỹ năng',
       'nav.projects': 'Dự án',
@@ -118,15 +115,15 @@
       'hero.badge': 'Đang nhận freelance & full-time',
       'hero.greeting': 'Xin chào, tôi là',
       'hero.desc':
-        'Full-stack Developer xây dựng sản phẩm web hiện đại, tối ưu hiệu năng và trải nghiệm người dùng. Tôi thích những hệ thống rõ ràng, UI tinh gọn và animation có mục đích.',
+        'Kỹ sư phần mềm với hơn 2 năm kinh nghiệm xây dựng và vận hành các hệ thống web nội bộ từ đầu đến cuối. Tôi làm việc trên toàn bộ stack — UI, frontend, backend, database và triển khai. Tôi chủ động đưa các công cụ AI như Claude và GitHub Copilot vào quy trình để ship nhanh hơn với chất lượng code cao hơn.',
       'hero.cta1': 'Xem dự án',
       'hero.cta2': 'Liên hệ',
-      'hero.stat1': 'Năm kinh nghiệm với web app & hệ thống nội bộ',
+      'hero.stat1': 'Năm xây dựng & vận hành hệ thống web nội bộ',
       'hero.stat2': 'Dự án thương mại, landing page và dashboard',
       'hero.stat3': 'Tinh thần tối ưu, clean code và bàn giao đúng hẹn',
 
       'panel.focus.label': 'Trọng tâm hiện tại',
-      'panel.focus.title': 'Sản phẩm số dễ mở rộng',
+      'panel.focus.title': 'Hệ thống web nội bộ',
       'panel.stack.label': 'Công nghệ',
       'panel.stack.value': 'Frontend, API, Database',
       'panel.stack.desc': 'UI modular, backend rõ ràng, dữ liệu an toàn.',
@@ -137,11 +134,11 @@
       'panel.code.value': 'Dễ đọc / Dễ bảo trì',
 
       'about.label': 'Về tôi',
-      'about.title': 'Tôi thích biến yêu cầu phức tạp thành trải nghiệm đơn giản, mượt và đáng tin cậy.',
+      'about.title': 'Kỹ sư trong tay nghề, AI trong thói quen.',
       'about.p1':
-        'Tôi là một full-stack developer tập trung vào các ứng dụng web sử dụng .NET, C#, JavaScript, React và SQL Server. Điểm mạnh của tôi là kết hợp tư duy sản phẩm với kỹ thuật để xây hệ thống có cấu trúc tốt, dễ mở rộng và dễ bảo trì.',
+        'Tôi xây dựng và vận hành các hệ thống web nội bộ từ đầu đến cuối — từ UI và frontend với Vue.js và Nuxt.js, đến backend API với Node.js và dữ liệu với SQL Server, cho tới khâu triển khai. Điểm mạnh của tôi là làm chủ toàn bộ stack và ship ra hệ thống ổn định, dễ bảo trì.',
       'about.p2':
-        'Ngoài công việc, tôi thường nghiên cứu kiến trúc frontend, tối ưu rendering, tự động hóa quy trình dev và các pattern UI hiện đại.',
+        'Tôi xem AI là thói quen — dùng các công cụ như Claude và GitHub Copilot mỗi ngày để làm nhanh hơn mà vẫn giữ chất lượng code cao. Ngoài công việc, tôi nghiên cứu kiến trúc frontend, hiệu năng và thiết kế hệ thống gọn gàng.',
       'about.style.k': 'Phong cách',
       'about.style.v': 'Tối giản, hiện đại',
       'about.mindset.k': 'Tư duy',
@@ -167,15 +164,12 @@
       'exp.label': 'Kinh nghiệm',
       'exp.title': 'Hành trình làm việc tập trung vào chất lượng sản phẩm, hiệu năng và độ ổn định.',
       'exp1.date': '2024 - Hiện tại',
-      'exp1.role': 'Senior Full-stack Developer',
+      'exp1.role': 'Kỹ sư phần mềm',
       'exp1.text':
-        'Dẫn dắt phát triển web app nội bộ, tối ưu quy trình release, chuẩn hóa component và giảm thời gian xử lý nghiệp vụ.',
-      'exp2.date': '2022 - 2024',
-      'exp2.role': 'Full-stack Developer',
-      'exp2.text': 'Xây dựng dashboard, portal khách hàng và hệ thống quản trị với .NET, React, SQL Server, IIS và Docker.',
-      'exp3.date': '2020 - 2022',
-      'exp3.role': 'Software Engineer',
-      'exp3.text': 'Tập trung nền tảng backend, tích hợp API, thiết kế cơ sở dữ liệu và phát triển sản phẩm web.',
+        'Xây dựng và vận hành hệ thống web nội bộ từ đầu đến cuối — UI, frontend, backend, database và triển khai — với Vue.js, Nuxt.js, Node.js và SQL Server, kết hợp công cụ AI để ship nhanh hơn.',
+      'exp2.date': '2023 - 2024',
+      'exp2.role': 'Kỹ sư phần mềm (Junior)',
+      'exp2.text': 'Phát triển dashboard và công cụ nội bộ, tích hợp API, làm việc cả frontend lẫn backend với Vue.js và Node.js.',
 
       'contact.label': 'Liên hệ',
       'contact.title': 'Nếu bạn đang cần một developer làm việc nghiêm túc và giao tiếp rõ ràng, hãy để lại lời nhắn.',
