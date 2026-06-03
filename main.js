@@ -78,47 +78,85 @@ contactForm?.addEventListener('submit', (event) => {
   window.location.href = `mailto:${contactEmail}?subject=${mailSubject}&body=${mailBody}`;
 });
 
-const loaderTween = gsap.to(loadingBar, {
-  width: '100%',
-  duration: 1.2,
-  ease: 'power2.out',
-  paused: true,
-});
+// gsap có thể chưa nạp được (CDN chậm/bị chặn trên mạng di động). Dùng typeof
+// để truy cập an toàn ngay cả khi biến chưa được khai báo.
+const hasGsap = typeof gsap !== 'undefined';
 
-gsap.set(loadingText, { textContent: '0%' });
-loaderTween.play();
-gsap.to({ value: 0 }, {
-  value: 90,
-  duration: 1.2,
-  ease: 'power2.out',
-  onUpdate() {
-    loadingText.textContent = `${Math.round(this.targets()[0].value)}%`;
-  },
-});
+// Ẩn loading screen một cách "chống lỗi": chạy được dù không có gsap, dù
+// WebGL lỗi, hay sự kiện 'load' không bao giờ bắn. Đây là điểm mấu chốt khiến
+// trước đây màn hình bị kẹt ở 0% trên điện thoại.
+let loaderHidden = false;
+const hideLoader = () => {
+  if (loaderHidden || !loadingScreen) {
+    return;
+  }
+  loaderHidden = true;
 
-const disposeScene = initThreeScene(heroCanvas);
-setupAnimations();
+  // Dừng tween tiến trình đang chạy để nó không ghi đè lại con số 100%.
+  if (progressTween) progressTween.kill();
+  if (loadingBar) loadingBar.style.width = '100%';
+  if (loadingText) loadingText.textContent = '100%';
 
-window.addEventListener('load', () => {
-  gsap.to({ value: 90 }, {
-    value: 100,
-    duration: 0.5,
+  const remove = () => {
+    loadingScreen.style.display = 'none';
+  };
+
+  if (hasGsap) {
+    gsap.to(loadingScreen, {
+      opacity: 0,
+      duration: 0.6,
+      delay: 0.2,
+      ease: 'power2.out',
+      onComplete: remove,
+    });
+  } else {
+    // Fallback không cần gsap: fade bằng CSS rồi ẩn hẳn.
+    loadingScreen.style.transition = 'opacity 0.6s ease';
+    loadingScreen.style.opacity = '0';
+    window.setTimeout(remove, 600);
+  }
+};
+
+// Tiến trình giả 0 -> 90% trong lúc tài nguyên đang tải (chỉ khi có gsap).
+let progressTween = null;
+if (hasGsap) {
+  gsap.to(loadingBar, { width: '90%', duration: 1.2, ease: 'power2.out' });
+  gsap.set(loadingText, { textContent: '0%' });
+  progressTween = gsap.to({ value: 0 }, {
+    value: 90,
+    duration: 1.2,
     ease: 'power2.out',
     onUpdate() {
       loadingText.textContent = `${Math.round(this.targets()[0].value)}%`;
     },
   });
+}
 
-  gsap.to(loadingScreen, {
-    opacity: 0,
-    duration: 0.6,
-    delay: 0.35,
-    ease: 'power2.out',
-    onComplete: () => {
-      loadingScreen.style.display = 'none';
-    },
-  });
-});
+// Khởi tạo scene 3D & animations — nếu WebGL lỗi trên máy yếu/di động thì vẫn
+// không được chặn việc ẩn loading screen bên dưới.
+let disposeScene = () => {};
+try {
+  disposeScene = initThreeScene(heroCanvas) || disposeScene;
+} catch (error) {
+  console.error('initThreeScene failed:', error);
+}
+
+try {
+  setupAnimations();
+} catch (error) {
+  console.error('setupAnimations failed:', error);
+}
+
+// Ẩn loader khi trang tải xong; nếu 'load' đã bắn trước đó thì ẩn ngay.
+if (document.readyState === 'complete') {
+  hideLoader();
+} else {
+  window.addEventListener('load', hideLoader);
+}
+
+// Phao cứu sinh: dù 'load' không bắn hay có lỗi ở đâu đó, không bao giờ để
+// loading screen che toàn trang quá 6 giây.
+window.setTimeout(hideLoader, 6000);
 
 const tiltCards = document.querySelectorAll('[data-tilt]');
 
